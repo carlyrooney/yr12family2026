@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Law — Year 12 Legal Studies</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:       #0d9488;
+    --teal-light: #f0fdfa;
+    --teal-mid:   #5eead4;
+    --teal-dark:  #0f766e;
+    --teal-xd:    #134e4a;
+    --accent:     #f59e0b;
+    --red:        #dc2626;
+    --white:      #ffffff;
+    --gray-50:    #f8fafc;
+    --gray-100:   #f1f5f9;
+    --gray-200:   #e2e8f0;
+    --gray-400:   #94a3b8;
+    --gray-600:   #475569;
+    --gray-800:   #1e293b;
+    --text:       #1e293b;
+    --radius:     10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--gray-50); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--teal-xd) 0%, var(--teal-dark) 60%, var(--teal) 100%);
+    padding: 24px 40px 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(13,148,136,0.25);
+  }
+  .header-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .header-badge {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: var(--teal-mid); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+  }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2.5vw, 1.85rem); color: #fff; font-weight: 700; }
+  header h1 span { color: var(--teal-mid); }
+
+  /* ── THEMES STRIP ── */
+  .themes-strip {
+    background: rgba(255,255,255,0.08); border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 0 40px; display: flex; align-items: stretch;
+  }
+  .themes-tab-btn {
+    background: none; border: none; color: rgba(255,255,255,0.7);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 9px 20px;
+    cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap;
+  }
+  .themes-tab-btn:hover { color: var(--teal-mid); }
+  .themes-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(245,158,11,0.08); }
+
+  /* ── MAIN TABS ── */
+  .main-nav {
+    background: var(--teal-xd); padding: 0 40px;
+    display: flex; gap: 1px; overflow-x: auto; scrollbar-width: none;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none; border: none; color: rgba(255,255,255,0.58);
+    font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500;
+    padding: 13px 15px; cursor: pointer; border-bottom: 3px solid transparent;
+    transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+  }
+  .tab-btn:hover { color: var(--teal-mid); background: rgba(255,255,255,0.05); }
+  .tab-btn.active { color: #fff; border-bottom-color: var(--teal-mid); background: rgba(255,255,255,0.08); }
+  .tab-divider { width: 1px; background: rgba(255,255,255,0.15); margin: 7px 4px; flex-shrink: 0; }
+
+  /* ── CONTENT ── */
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── PAGE TITLE ── */
+  .page-title { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; padding-bottom: 22px; border-bottom: 2px solid var(--gray-200); }
+  .page-title-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .page-title h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--teal-dark); line-height: 1.2; font-weight: 700; }
+  .page-title .subtitle { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+
+  /* ── SECTION CARDS ── */
+  .section-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); margin-bottom: 20px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  .section-card-header {
+    background: linear-gradient(90deg, var(--teal-light), var(--white)); border-bottom: 1px solid var(--gray-200);
+    padding: 15px 22px; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none;
+  }
+  .section-card-header h3 { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--teal-dark); font-weight: 600; flex: 1; }
+  .section-card-header .chevron { color: var(--teal); font-size: 16px; transition: transform 0.25s; }
+  .section-card-header.open .chevron { transform: rotate(180deg); }
+  .section-card-body { padding: 22px; display: none; line-height: 1.75; font-size: 14.5px; color: var(--gray-800); }
+  .section-card-body.open { display: block; }
+  .section-card-body p { margin-bottom: 12px; }
+  .section-card-body p:last-child { margin-bottom: 0; }
+  .section-card-body h4 { font-family: 'Playfair Display', serif; font-size: 0.97rem; color: var(--teal-dark); margin: 18px 0 7px; font-weight: 600; }
+  .section-card-body ul, .section-card-body ol { padding-left: 20px; margin-bottom: 12px; }
+  .section-card-body li { margin-bottom: 5px; }
+  .section-card-body strong { color: var(--teal-dark); }
+
+  /* ── PILLS ── */
+  .leg-pill { display: inline-block; background: var(--teal-light); border: 1px solid var(--teal-mid); color: var(--teal-dark); font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 4px; font-style: italic; margin: 0 1px; }
+
+  /* ── CASE BOX ── */
+  .case-box { background: #fefce8; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+  .case-box .case-title { font-weight: 700; color: #92400e; font-size: 13.5px; margin-bottom: 5px; }
+  .case-box p { font-size: 13.5px; color: var(--gray-600); margin-bottom: 0; }
+
+  /* ── KEY TERM ── */
+  .key-term { background: var(--gray-100); border-radius: 6px; padding: 11px 15px; margin: 10px 0; font-size: 13.5px; }
+  .key-term strong { color: var(--teal-dark); }
+
+  /* ── STATS ── */
+  .stat-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
+  .stat-box { flex: 1; min-width: 130px; background: linear-gradient(135deg, var(--teal-dark), var(--teal)); color: white; border-radius: 10px; padding: 14px 16px; text-align: center; }
+  .stat-box .stat-num { font-size: 1.7rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .stat-box .stat-label { font-size: 11.5px; opacity: 0.85; margin-top: 3px; line-height: 1.4; }
+
+  /* ── DV STAT BOX (red themed) ── */
+  .stat-box-dv { flex: 1; min-width: 130px; background: linear-gradient(135deg, #991b1b, var(--red)); color: white; border-radius: 10px; padding: 14px 16px; text-align: center; }
+  .stat-box-dv .stat-num { font-size: 1.6rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .stat-box-dv .stat-label { font-size: 11px; opacity: 0.88; margin-top: 3px; line-height: 1.4; }
+
+  /* ── QUESTIONS ── */
+  .questions-section { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); margin-top: 6px; overflow: hidden; }
+  .questions-header { background: linear-gradient(90deg, #f0fdfa, #ecfdf5); border-bottom: 1px solid var(--gray-200); padding: 13px 22px; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .questions-header h4 { font-size: 12.5px; font-weight: 700; color: var(--teal-dark); letter-spacing: 0.06em; text-transform: uppercase; flex: 1; }
+  .q-badge { background: var(--teal); color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .questions-body { padding: 18px 22px; display: none; }
+  .questions-body.open { display: block; }
+  .question-item { border-left: 3px solid var(--teal-mid); padding: 9px 14px; margin-bottom: 12px; background: var(--gray-50); border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.6; color: var(--gray-800); }
+  .question-item:last-child { margin-bottom: 0; }
+  .q-verb { display: inline-block; background: var(--teal); color: white; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px; margin-right: 5px; }
+
+  /* ── THEMES GRID ── */
+  .themes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  @media (max-width: 600px) { .themes-grid { grid-template-columns: 1fr; } }
+  .theme-card { background: white; border: 1px solid var(--gray-200); border-radius: 10px; padding: 18px; border-top: 4px solid var(--teal); }
+  .theme-card h4 { font-family: 'Playfair Display', serif; color: var(--teal-dark); font-size: 0.97rem; margin-bottom: 7px; }
+  .theme-card p { font-size: 13.5px; color: var(--gray-600); line-height: 1.65; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--teal-mid); }
+  .timeline-item { position: relative; margin-bottom: 18px; }
+  .timeline-item::before { content: ''; position: absolute; left: -22px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--teal); border: 2px solid white; box-shadow: 0 0 0 2px var(--teal); }
+  .timeline-year { font-size: 11.5px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; }
+  .timeline-content { font-size: 14px; color: var(--gray-800); margin-top: 2px; line-height: 1.6; }
+
+  /* ── INFO BANNER ── */
+  .info-banner { background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: 8px; padding: 13px 16px; font-size: 13.5px; color: var(--teal-dark); margin-bottom: 18px; display: flex; gap: 9px; align-items: flex-start; }
+  .warn-banner { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 13px 16px; font-size: 13.5px; color: #9a3412; margin-bottom: 18px; display: flex; gap: 9px; align-items: flex-start; }
+
+  /* ── TWO COLUMN ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+  .col-card { background: var(--gray-50); border-radius: 8px; padding: 16px; border: 1px solid var(--gray-200); }
+  .col-card h5 { font-family: 'Playfair Display', serif; color: var(--teal-dark); font-size: 0.92rem; margin-bottom: 8px; font-weight: 600; }
+  .col-card ul { padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: var(--gray-700); }
+  .col-card li { margin-bottom: 4px; }
+
+  @media (max-width: 700px) {
+    header { padding: 16px 14px 0; }
+    .themes-strip, .main-nav { padding: 0 6px; }
+    main { padding: 16px 10px 40px; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-badge">Year 12 Legal Studies</div>
+    <h1>Family <span>Law</span></h1>
+  </div>
+
+  <!-- Themes & Challenges top strip -->
+  <div class="themes-strip">
+    <button class="themes-tab-btn" onclick="showThemes()" id="themes-btn">⚖ Themes &amp; Challenges</button>
+  </div>
+
+  <!-- Main navigation -->
+  <nav class="main-nav" id="mainNav">
+    <button class="tab-btn active" onclick="showTab('nature')">Nature of Family Law</button>
+    <button class="tab-btn" onclick="showTab('divorce')">Divorce</button>
+    <button class="tab-btn" onclick="showTab('consequences')">Legal Consequences of Separation</button>
+    <button class="tab-btn" onclick="showTab('dv')">Dealing with Domestic Violence</button>
+    <button class="tab-btn" onclick="showTab('disputes')">Methods of Resolving Disputes</button>
+    <button class="tab-btn" onclick="showTab('courts')">Role of the Courts</button>
+    <button class="tab-btn" onclick="showTab('ngos')">Non-Government Organisations</button>
+    <button class="tab-btn" onclick="showTab('media')">Media</button>
+    <div class="tab-divider"></div>
+    <button class="tab-btn" onclick="showTab('issue1')">Issue 1 — Same-Sex Relationships</button>
+    <button class="tab-btn" onclick="showTab('issue2')">Issue 2 — Parental Responsibility</button>
+    <button class="tab-btn" onclick="showTab('issue3')">Issue 3 — Surrogacy &amp; Birth Technologies</button>
+    <button class="tab-btn" onclick="showTab('issue4')">Issue 4 — Care &amp; Protection of Children</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ════════════════════════ THEMES ════════════════════════ -->
+<div class="tab-panel" id="panel-themes">
+  <div class="page-title">
+    <div class="page-title-icon">⚖</div>
+    <div><h2>Themes &amp; Challenges</h2><p class="subtitle">The overarching ideas that run through all family law topics</p></div>
+  </div>
+  <div class="info-banner">📌 These themes and challenges apply across <strong>all topics</strong>. Always link your response back to at least one theme in exam answers. This topic is examined with a <strong>25-mark evaluative extended response (essay)</strong>.</div>
+  <div class="themes-grid">
+    <div class="theme-card"><h4>🤝 Encouraging Cooperation &amp; Resolving Conflict</h4><p>The role of the law in encouraging cooperation and resolving conflict in regard to family. Family law prioritises reconciliation and compliance over adversarial litigation wherever possible.</p></div>
+    <div class="theme-card"><h4>✅ Compliance &amp; Non-Compliance</h4><p>Issues of compliance and non-compliance with family law orders and agreements. Court orders are enforceable but parenting plans rely on cooperation. Breach of ADVOs or orders can result in criminal penalties.</p></div>
+    <div class="theme-card"><h4>🔄 Law as a Response to Changing Values</h4><p>Changes to family law as a response to changing values in the community — including recognition of same-sex relationships, evolving definitions of family, and shifting attitudes to parenting and domestic violence.</p></div>
+    <div class="theme-card"><h4>🏛 Role of Law Reform</h4><p>The role of law reform in achieving just outcomes for family members and society. Law must keep pace with social change through parliament, courts, and advocacy bodies.</p></div>
+    <div class="theme-card" style="grid-column: 1 / -1;"><h4>⚡ Effectiveness of Legal &amp; Non-Legal Responses</h4><p>The effectiveness of legal and non-legal responses in achieving just outcomes for family members. Legal responses include legislation and court orders; non-legal responses include NGOs, media campaigns, counselling, and community organisations. Both must be evaluated for their effectiveness.</p></div>
+  </div>
+  <div class="questions-section" style="margin-top:20px;">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions — Themes &amp; Challenges</h4><span class="q-badge">3 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Match</span> Each of the following quotes to a theme or challenge: <em>"Any solution that's imposed upon them is better than the one they can't agree on themselves"</em> (Justice Collier); <em>"Family violence in its many guises is a community problem, not a private issue"</em> (Alistair Nicholson CJ); <em>"Obscenely high legal costs are destructive of the emotional, social, and financial wellbeing of the parties and their children"</em> (Justice Benjamin); <em>"Courts can't change personality"</em> (Magistrate Judy Ryan).</div>
+      <div class="question-item"><span class="q-verb">Discuss</span> How does the concept of "in the shadow of the court" illustrate the theme of the role of law in encouraging cooperation and resolving conflict?</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> To what extent have legal and non-legal responses achieved just outcomes for family members across the topics studied?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ NATURE OF FAMILY LAW ════════════════════════ -->
+<div class="tab-panel active" id="panel-nature">
+  <div class="page-title">
+    <div class="page-title-icon">⚖</div>
+    <div><h2>The Nature of Family Law</h2><p class="subtitle">The concept of family law, legal requirements of marriage, alternative relationships, and rights &amp; obligations</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Overview &amp; Principal Focus</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p><strong>Principal Focus:</strong> Through the use of contemporary examples, investigate the legal nature of family relationships and the effectiveness of the law in achieving justice.</p>
+      <p>Family law includes: the nature of family law; responses to problems in family relationships; and contemporary issues. The law is primarily concerned with protecting the rights of family members and ensuring individuals meet their family obligations — while also providing structures to help disputing parties reach an amicable resolution.</p>
+      <div class="key-term"><strong>Key principle:</strong> The Family Court focuses more on reconciliation and encouraging compliance than on arbitration and the use of sanctions or coercion.</div>
+      <h4>Key Questions to Answer</h4>
+      <ul>
+        <li>What is a family?</li>
+        <li>How does the law protect members of all family types?</li>
+        <li>How does the law protect family members if a family unit breaks down?</li>
+        <li>How does the law reflect changing values in the community?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Legal Requirements of Marriage</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Marriage in Australia is governed by the <span class="leg-pill">Marriage Act 1961 (Cth)</span>. A valid marriage requires:</p>
+      <ul>
+        <li><strong>Both parties must be adults</strong> (18+) — exceptions require court approval</li>
+        <li><strong>Not already married</strong> — bigamy is a criminal offence</li>
+        <li><strong>Not closely related</strong> — prohibitions on marrying certain family members</li>
+        <li><strong>Genuine consent</strong> — free and voluntary agreement of both parties</li>
+        <li><strong>Solemnised by an authorised celebrant</strong> with the required notice</li>
+      </ul>
+      <p>Lord Penzance's judgment in <em>Hyde v Hyde (1866)</em> defined marriage as <em>"the voluntary union for life of one man and one woman, to the exclusion of all others."</em> This definition was amended by the <span class="leg-pill">Marriage Amendment (Definition and Religious Freedoms) Act 2017 (Cth)</span> to read 'the union of two people'.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Alternative Family Relationships</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Australian law recognises a range of family structures beyond traditional marriage:</p>
+      <ul>
+        <li><strong>De facto relationships</strong> — couples living together on a genuine domestic basis; recognised under the <span class="leg-pill">Property (Relationships) Act 1984 (NSW)</span></li>
+        <li><strong>Same-sex relationships</strong> — fully recognised since the <span class="leg-pill">Marriage Amendment (Definition and Religious Freedoms) Act 2017 (Cth)</span></li>
+        <li><strong>Single-parent families</strong></li>
+        <li><strong>Blended families</strong></li>
+        <li><strong>Extended families</strong> and kinship care arrangements</li>
+      </ul>
+      <p>State-based jurisdiction applies to most domestic relationships under the <span class="leg-pill">Property (Relationships) Act 1984 (NSW)</span>, while federal jurisdiction applies to married and de facto couples under the <span class="leg-pill">Family Law Act 1975 (Cth)</span>.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Legal Rights &amp; Obligations of Parents and Children</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Parents have legal obligations to their children regardless of whether they are married or separated. These include the duty to:</p>
+      <ul>
+        <li>Provide financial support (child maintenance)</li>
+        <li>Ensure the child receives education</li>
+        <li>Ensure the child receives medical treatment</li>
+        <li>Protect the child from harm</li>
+      </ul>
+      <p>Children have legal rights including the right to be supported by their parents, the right to education, and the right to protection from abuse and neglect as set out in the <span class="leg-pill">UN Convention on the Rights of the Child (CROC) 1989</span>.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">5 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Outline</span> The main focus of family law in Australia.</div>
+      <div class="question-item"><span class="q-verb">Distinguish</span> Between state and federal jurisdiction in family law. Provide examples of each.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The meaning of Lord Penzance's judgment and how this forms a legal requirement of marriage.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How the definition of marriage has evolved in Australia since 1961.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The legal requirements of a valid marriage.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ DIVORCE ════════════════════════ -->
+<div class="tab-panel" id="panel-divorce">
+  <div class="page-title">
+    <div class="page-title-icon">📄</div>
+    <div><h2>Divorce</h2><p class="subtitle">The legal dissolution of a marriage under the Family Law Act 1975 (Cth)</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>No-Fault Divorce &amp; the Family Law Act 1975 (Cth)</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>Australia introduced <strong>"no-fault" divorce</strong> under the <span class="leg-pill">Family Law Act 1975 (Cth)</span>. Prior to this, a party seeking divorce had to prove fault — such as adultery, cruelty, or desertion. The Act removed this requirement.</p>
+      <p>The only ground for divorce in Australia is <strong>irretrievable breakdown of the marriage</strong>, demonstrated by a period of separation of at least <strong>12 months</strong>. Divorce is automatic if the parties can show this.</p>
+      <div class="key-term"><strong>Key requirement:</strong> Separation for at least 12 months before a divorce application. Separation can occur while still living under the same roof if there is evidence of a change in the relationship.</div>
+      <p>Divorce applications can be filed online through the <strong>Commonwealth Courts Portal</strong>. A small administrative fee applies (waived for concession card holders or those in financial hardship).</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Effect of Divorce — What It Does and Does Not Do</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Divorce <strong>only</strong> ends the legal marriage. It does <strong>not</strong> automatically resolve issues of property division, maintenance, or parenting — these must be dealt with separately.</p>
+      <ul>
+        <li><strong>Property:</strong> Must be settled within 12 months of a divorce being granted</li>
+        <li><strong>Children:</strong> All parenting matters must be finalised before the divorce is granted</li>
+        <li><strong>Maintenance:</strong> Either party may apply for spousal maintenance</li>
+      </ul>
+      <p>If parties fail to reach an agreement, or if there are issues relating to abuse or family violence, the matter will be heard by a court.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">5 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Identify</span> What is the only ground for divorce in Australia?</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How the Family Law Act 1975 (Cth) changed the grounds for divorce in Australia.</div>
+      <div class="question-item"><span class="q-verb">Account for</span> The sharp increase in divorce rates in Australia in the mid-1970s.</div>
+      <div class="question-item"><span class="q-verb">Describe</span> More recent and current trends in divorce rates in Australia.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How Section 50 of the Family Law Act 1975 (Cth) supports the notion of resolving conflict in a marriage breakdown.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ LEGAL CONSEQUENCES OF SEPARATION ════════════════════════ -->
+<div class="tab-panel" id="panel-consequences">
+  <div class="page-title">
+    <div class="page-title-icon">⚖</div>
+    <div><h2>Legal Consequences of Separation</h2><p class="subtitle">Property division, maintenance, and parenting arrangements after separation</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Property Division</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>The <span class="leg-pill">Family Law Act 1975 (Cth)</span> uses a broad definition of 'property' — including homes, bank accounts, shares, superannuation, and household goods. When determining property allocation under sections 75 and 79 (or ss 90SF and 90SM for de facto spouses), the court considers:</p>
+      <ul>
+        <li>The financial and <strong>non-financial contributions</strong> to property by both parties (including contributions as homemaker and carer for children)</li>
+        <li>The age of both parties and their income, property, and financial resources</li>
+        <li>Whether either party has the care and control of a child under 18</li>
+        <li>The ability of each party to maintain a reasonable standard of living</li>
+        <li>Other contributions such as any inheritance, and acquisition, conservation and improvement of assets</li>
+      </ul>
+      <p>There is no set formula — the court aims to achieve an equitable outcome. If a couple agrees, they can apply to the Family Court for <strong>consent orders</strong> to make their agreement legally binding.</p>
+      <div class="warn-banner">⚡ <strong>New 2025 reform:</strong> From 10 June 2025, the economic effect of family violence must be considered when making decisions about property and finances after separation. Economic or financial abuse may also constitute family violence under the new laws.</div>
+      <p>A <strong>Binding Financial Agreement (BFA)</strong> — sometimes called a pre-nuptial agreement — allows couples to pre-determine property division. Both parties must have received independent legal advice for the BFA to be legally recognised.</p>
+      <p>Since 2002, separating couples have been able to claim <strong>superannuation</strong> that each spouse had accumulated during the marriage as part of the matrimonial property.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Maintenance</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p><strong>Spousal maintenance</strong> may be ordered where one party cannot adequately support themselves and the other party has the capacity to pay. Factors include age, health, income, and childcare responsibilities.</p>
+      <p><strong>Child support</strong> is administered through the Department of Human Services under the <span class="leg-pill">Child Support (Assessment) Act 1989 (Cth)</span>. The amount is calculated using a formula based on the income of both parents and the time each parent spends with the child.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Parenting Arrangements — Children</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>All matters relating to children must be finalised before a divorce is granted. The court always focuses on the <strong>best interests of the child</strong> as the primary consideration.</p>
+      <p>Options for formalising parenting arrangements:</p>
+      <ul>
+        <li><strong>Parenting plan</strong> — a written agreement between the parties; not legally enforceable but demonstrates good faith</li>
+        <li><strong>Consent orders</strong> — filed with the court; legally binding; breach can result in further court action</li>
+        <li><strong>Court-ordered parenting orders</strong> — issued after a court hearing; legally enforceable</li>
+      </ul>
+      <p>Under the <span class="leg-pill">Family Law Amendment (Shared Parental Responsibility) Act 2006 (Cth)</span>, there is a presumption of equal shared parental responsibility for major long-term decisions — unless there are concerns about abuse or family violence.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">5 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Outline</span> The factors the court considers when dividing property under the Family Law Act 1975 (Cth).</div>
+      <div class="question-item"><span class="q-verb">Distinguish</span> Between spousal maintenance and child support. How is each determined?</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The key changes outlined in the Family Law Amendment Act 2024 (Cth) with regards to property.</div>
+      <div class="question-item"><span class="q-verb">Discuss</span> The significance of family violence matters when dissolving property (post-June 2025 reforms).</div>
+      <div class="question-item"><span class="q-verb">Distinguish</span> Between a parenting plan and consent orders. What are the consequences if each is breached?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ DEALING WITH DOMESTIC VIOLENCE ════════════════════════ -->
+<div class="tab-panel" id="panel-dv">
+  <div class="page-title">
+    <div class="page-title-icon">🛡</div>
+    <div><h2>Dealing with Domestic Violence</h2><p class="subtitle">Legal and non-legal responses to domestic violence in NSW and Australia</p></div>
+  </div>
+
+  <div class="warn-banner">⚠ <strong>Important context:</strong> Domestic violence continues to be one of the main social, judicial, political and economic issues in Australia. One woman is killed on average every week. Family violence costs the NSW community $4.5 billion and the Australian community about $21 billion each year.</div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>What is Domestic Violence?</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>The <span class="leg-pill">Crimes (Domestic and Personal Violence) Act 2007 (NSW)</span> describes domestic violence as personal violence committed against someone with whom the offender has, or has had, a 'domestic relationship' — that is, a marriage, a de facto relationship, or another close personal relationship (such as between a parent and child).</p>
+      <h4>Forms of Domestic Violence</h4>
+      <div class="two-col">
+        <div class="col-card">
+          <h5>Physical &amp; Sexual</h5>
+          <ul>
+            <li>Physical violence — punching, kicking, shoving</li>
+            <li>Sexual assault, including coercing the victim to be sexually compliant</li>
+            <li>Choking, strangling or suffocating (now carries up to 5 years' imprisonment)</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h5>Psychological &amp; Financial</h5>
+          <ul>
+            <li>Economic abuse — controlling the victim's access to money</li>
+            <li>Threatening behaviours — stalking and damaging property</li>
+            <li>Social isolation — preventing someone from contacting family and friends</li>
+            <li>Intentional damage to property, including harm to animals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="key-term"><strong>Key definitions:</strong> The <strong>defendant</strong> is the person subjected to an Apprehended Violence Order. The <strong>protected person</strong> is the person applying for protection through an Apprehended Violence Order.</div>
+      <h4>Key Statistics (NSW Police, 2023–2024)</h4>
+      <div class="stat-row">
+        <div class="stat-box-dv"><div class="stat-num">38,272</div><div class="stat-label">DV-related assaults in NSW in 2024 (rate: 458.8 per 100,000)</div></div>
+        <div class="stat-box-dv"><div class="stat-num">3 in 5</div><div class="stat-label">DV assault victims are women</div></div>
+        <div class="stat-box-dv"><div class="stat-num">8×</div><div class="stat-label">Aboriginal women more likely to be recorded as a victim</div></div>
+        <div class="stat-box-dv"><div class="stat-num">39</div><div class="stat-label">DV-related murders in NSW in 2024</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>NSW Government Legal Responses — ADVOs</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Under the <span class="leg-pill">Crimes (Domestic and Personal Violence) Act 2007 (NSW)</span> (s 9), victims of domestic violence and police officers can apply for an <strong>Apprehended Domestic Violence Order (ADVO)</strong>. ADVOs work by listing behaviours that the defendant must not do — such as not assault, threaten, harass, or intimidate the protected person.</p>
+      <ul>
+        <li>Issuing an ADVO does not mean the person is charged with a criminal offence</li>
+        <li>However, if the person <strong>breaches</strong> the order, they may be charged with a criminal offence and receive up to <strong>two years' imprisonment</strong></li>
+        <li>ADVOs remain in force for <strong>two years</strong> and can remain indefinite in certain circumstances</li>
+        <li>The National Domestic Violence Order Scheme allows for interstate transfer of information about DV perpetrators</li>
+      </ul>
+      <p>Under the <span class="leg-pill">Surveillance Devices Amendment (Police Body-Worn Video) Act 2014 (NSW)</span>, police can film incidents of reported domestic violence, which can be used as evidence to support a conviction.</p>
+      <p>In 2018, the <span class="leg-pill">Crimes Act 1900 (NSW)</span> (s 37) was amended to add harsher penalties for choking, strangling or suffocating victims — now carrying up to <strong>five years' imprisonment</strong>.</p>
+      <h4>AVO Data — Effectiveness</h4>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">102,927</div><div class="stat-label">ADVOs in force (2024 Q4) — up from 74,046 in 2020</div></div>
+        <div class="stat-box"><div class="stat-num">~20%</div><div class="stat-label">Proportion of ADVOs breached at any time (consistent 2020–2024)</div></div>
+        <div class="stat-box"><div class="stat-num">4 in 5</div><div class="stat-label">ADVOs successfully stopped violence, intimidation and harassment (BOCSAR 2016)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Coercive Control — New Offence (2024)</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>A new offence of <strong>coercive control</strong> commenced in NSW on <strong>1 July 2024</strong> (s54D, Crimes Act 1900). The offence relates to the use of abusive behaviours directed towards a current or former intimate partner with the intention to coerce or control them. The criminal offence captures repeated patterns of physical or non-physical abuse used to hurt, scare, intimidate, threaten or control someone.</p>
+      <h4>Most Common Coercive Control Behaviours (NSW Police, July–December 2024)</h4>
+      <ul>
+        <li>Harassment, monitoring or tracking — 89 incidents (57%)</li>
+        <li>Threats or intimidation — 75 (48%)</li>
+        <li>Shaming, degrading or humiliating — 71 (45%)</li>
+        <li>Financial abuse — 70 (45%)</li>
+        <li>Social isolation or cultural abuse — 66 (42%)</li>
+      </ul>
+      <div class="key-term"><strong>Significance:</strong> The Hannah Clarke case (2020) — where she and her three children were murdered by her estranged husband — was a major catalyst for the introduction of coercive control laws in NSW, as her abuser had used systematic coercive control before the killings.</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Violence Involving Children</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>The <span class="leg-pill">Children and Young Persons (Care and Protection) Act 1998 (NSW)</span> covers abuse as well as neglect (s 227 prohibits intentional acts resulting in physical injury, sexual abuse, emotional harm, or harm to health or physical development).</p>
+      <ul>
+        <li>Children can be included on an adult's ADVO application, or a separate application — a <strong>child protection order</strong> — can be made for children by the Children's Court</li>
+        <li>A police officer is the only person who can apply for an Apprehended Violence Order (AVO) for children under 16 years of age</li>
+        <li>Those over 16 can apply for their own AVOs</li>
+      </ul>
+      <p>The <span class="leg-pill">Family Law Legislation Amendment (Family Violence and Other Measures) Act 2011 (Cth)</span> redefined domestic violence and placed more weight on the safety of the child. The priority was no longer 'shared parental responsibility' but rather that the child should be 'protected from harm'.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Federal Government Legal Responses</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Article 19 of the <strong>United Nations Convention on the Rights of the Child (1989)</strong> declares that no child shall be subjected to violence and it is the responsibility of the state to protect the child from all forms of physical or mental violence, injury, abuse, neglect, maltreatment, or exploitation.</p>
+      <p>Key federal reviews and responses:</p>
+      <ul>
+        <li><em>Family Courts Violence Review: A Report</em> by Professor Richard Chisholm (2009)</li>
+        <li><em>Family Violence: A National Legal Response</em>, ALRC Report 114 (2010)</li>
+        <li><em>Domestic Violence: Issues and Policy Challenges</em>, Parliament of Australia (2015)</li>
+        <li><em>Personal Safety Survey</em>, BOCSAR (2019)</li>
+      </ul>
+      <p>The federal government's <strong>'National Plan to Reduce Violence against Women and their Children 2010–2022'</strong> consisted of four action plans, each lasting three years, aiming for a significant and sustained reduction in violence against women and their children in partnership with state and territory governments.</p>
+      <p>The <span class="leg-pill">Family Law Legislation Amendment (Family Violence and Other Measures) Act 2011 (Cth)</span> broadened the definition of domestic violence to include controlling or coercive behaviour and serious neglect of a child.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Effectiveness &amp; Compliance Issues</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Educational campaigns have helped the community understand that domestic violence is not a 'private matter'. ADVOs have become an important means of reducing the incidence of domestic violence — they are quick, inexpensive, and accessible. However:</p>
+      <ul>
+        <li>It has been argued that only people who are normally law-abiding will comply — these orders do little to deter persistent offenders</li>
+        <li>Protection orders can only be effective if they are policed — compliance with ADVOs is a major concern</li>
+        <li>The <strong>Domestic Violence Electronic Monitoring (DVEM) program</strong> (introduced by NSW Corrective Services in 2016) fitted GPS ankle devices on offenders — BOCSAR found that DVEM participants were 9.6% less likely to commit a new offence, 32.9% less likely to commit a new DV offence, and 19.4% less likely to breach their ADVO</li>
+      </ul>
+      <h4>Housing Support</h4>
+      <p>In 2019, NSW amended rental laws allowing victims of DV to immediately break their lease to escape violent homes. The 2017 federal budget launched a 'National Affordable Housing Agreement' with $115 million per year for homeless people, including those affected by domestic violence. The 'Penda app' (launched 2017) aims to secure financial independence for victims aged 18–55.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Non-Legal Responses</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Non-legal responses include NGOs, media campaigns, and community organisations. (See also the <strong>Non-Government Organisations</strong> and <strong>Media</strong> tabs for more detail.)</p>
+      <ul>
+        <li><strong>White Ribbon Australia</strong> — works to prevent men's violence against women through advocacy and education</li>
+        <li><strong>1800RESPECT</strong> — national sexual assault, family and domestic violence counselling service (24/7)</li>
+        <li><strong>Domestic Violence NSW</strong> — works at grassroots and national levels to empower survivors</li>
+        <li><strong>Women's Shelter Network</strong> — offers safe crisis accommodation for women and children escaping violence</li>
+        <li><strong>Women's Legal Services</strong> — free legal advice, representation, and advocacy</li>
+        <li><strong>The Line</strong> social marketing campaign — broad community education about respectful relationships</li>
+        <li><strong>Our Watch</strong> — drives change in culture, behaviours, and power to prevent violence against women</li>
+        <li><strong>Australia's National Research Organisation for Women's Safety (ANROWS)</strong></li>
+      </ul>
+      <div class="case-box">
+        <div class="case-title">Rosie Batty — Australian of the Year 2015</div>
+        <p>In 2015, Rosie Batty's 10-year-old son Luke was beaten to death by his father at cricket training, despite a restraining order. Rosie became a powerful advocate for DV reform, receiving the Australian of the Year award in 2015. Her campaign led to increased funding for services, new policies, and inquiries into family violence — illustrating the role of the media and advocacy in driving law reform.</p>
+      </div>
+      <div class="case-box">
+        <div class="case-title">R v Majdalawi ([1996] NSWSC)</div>
+        <p>Jean Lennon was shot dead by her estranged husband outside the Family Court in Parramatta in 1996. This case served as a major reminder that dealing with domestic violence is complex and reducing harm through legal and non-legal methods has been extremely difficult to achieve.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">10 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Describe</span> The types of behaviour that constitute 'domestic violence' under the Crimes (Domestic and Personal Violence) Act 2007 (NSW).</div>
+      <div class="question-item"><span class="q-verb">Identify</span> The piece of legislation which makes domestic violence a crime in NSW.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> What NSW Police data reveals about victims, offenders, and trends with regard to domestic violence.</div>
+      <div class="question-item"><span class="q-verb">Identify</span> and <span class="q-verb">Outline</span> The significance of the 2014 surveillance amendment to victims of DV.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How ADVOs work. Does this process appear to achieve justice for all stakeholders? (Consider: is it an effective legal measure?)</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How compliance matters can be a concern with regard to ADVOs and domestic violence perpetrators.</div>
+      <div class="question-item"><span class="q-verb">Describe</span> How the addition of 'coercive control' in the latest amendment (2024) may give extra support to victims of DV.</div>
+      <div class="question-item"><span class="q-verb">Account for</span> The various ways the legal system attempts to mitigate the impacts of DV on children.</div>
+      <div class="question-item"><span class="q-verb">Describe</span> Two significant federal legal responses to DV and their significance to children.</div>
+      <div class="question-item"><span class="q-verb">Compare</span> The range of legal and non-legal measures currently adopted by governments to manage domestic violence. Annotate whether the responses are federal or NSW state-based.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ METHODS OF RESOLVING DISPUTES ════════════════════════ -->
+<div class="tab-panel" id="panel-disputes">
+  <div class="page-title">
+    <div class="page-title-icon">🤝</div>
+    <div><h2>Methods of Resolving Disputes</h2><p class="subtitle">Family dispute resolution, mediation, and adjudication</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Family Dispute Resolution (FDR)</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>Family dispute resolution is defined in section 10F of the <span class="leg-pill">Family Law Act 1975 (Cth)</span> as a <strong>non-judicial process</strong> in which an independent practitioner helps people affected by a separation or divorce resolve some of their disputes with each other. If there is a history of family violence, FDR may not be appropriate.</p>
+      <p><strong>Family Relationship Centres</strong> — government funded community centres — provide different forms of dispute resolution. The FCFCOA can refer disputing parties to counselling services and can order separating couples to attend dispute resolution.</p>
+      <h4>Types of Dispute Resolution Services</h4>
+      <ul>
+        <li><strong>Reconciliation counselling</strong> — for separating couples attempting to reconcile</li>
+        <li><strong>Post-separation parenting programs</strong> — family counselling, group lectures, and techniques to resolve disputes for couples whose issues affect their parenting</li>
+        <li><strong>Mediation</strong> — a neutral, impartial third party helps parties identify issues, formulate options, consider alternatives and reach agreement; may be used before a court hearing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Benefits of Dispute Resolution &amp; Statistics</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li>Couples are more likely to <strong>comply</strong> with an agreement they had some say in</li>
+        <li>Individuals learn better <strong>communication</strong> skills — reducing future conflict</li>
+        <li><strong>Less costly</strong> than court proceedings in both time and money</li>
+        <li>Less <strong>stressful</strong> for all parties</li>
+      </ul>
+      <p>Once an agreement is reached, separating parents enter into a <strong>parenting plan</strong> or file <strong>consent orders</strong> with the court.</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">2,080</div><div class="stat-label">Conciliation conferences — 63% resolved on final basis (2023–24)</div></div>
+        <div class="stat-box"><div class="stat-num">2,487</div><div class="stat-label">Parenting dispute resolution conferences — 51% resolved on final basis (2023–24)</div></div>
+        <div class="stat-box"><div class="stat-num">1,727</div><div class="stat-label">Parenting conferences conducted jointly by a registrar and Court Child Expert (2023–24)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Adjudication</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Adjudication is the determination of a matter by a court judgment or ruling. The FCFCOA can make decisions regarding division of property, maintenance, and any decision that may affect children. Once the court has made its decision it will impose an <strong>order</strong> which both parties must comply with. Any breach may result in further court action, financial penalties, or other criminal sanctions.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Independent Children's Lawyer (ICL)</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Individual counselling is available to any child whose parents are separating. The counsellor will discuss the child's needs, issues, fears, and concerns and then present a <strong>family report</strong> to the presiding judge.</p>
+      <p>Section 68L of the <span class="leg-pill">Family Law Act 1975 (Cth)</span> requires the court to appoint an <strong>Independent Children's Lawyer (ICL)</strong> in cases where there are allegations of abuse or neglect in relation to a child and in a range of other circumstances.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">3 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Outline</span> The types of dispute resolution available to families. Discuss how compliance is a consideration for disputing parties.</div>
+      <div class="question-item"><span class="q-verb">Distinguish</span> Between a parenting plan and a consent order. What are the consequences if each is breached?</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The role of the Independent Children's Lawyer (ICL). In what circumstances must the court appoint one?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ROLE OF THE COURTS ════════════════════════ -->
+<div class="tab-panel" id="panel-courts">
+  <div class="page-title">
+    <div class="page-title-icon">🏛</div>
+    <div><h2>The Role of the Courts</h2><p class="subtitle">The FCFCOA structure, jurisdiction, case management, and the Children's Court</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>History of the Family Court System</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-year">1975</div><div class="timeline-content">Family Court of Australia established under the <span class="leg-pill">Family Law Act 1975 (Cth)</span> — a specialised court outside the judicial hierarchy for separation, divorce, and family disputes</div></div>
+        <div class="timeline-item"><div class="timeline-year">1999</div><div class="timeline-content">Federal Magistrates Court established to ease case load — handled less complex family and federal law cases. Aim: increase efficiency and reduce backlogs</div></div>
+        <div class="timeline-item"><div class="timeline-year">2013</div><div class="timeline-content">Federal Magistrates Court renamed the Federal Circuit Court of Australia — continued operating alongside the Family Court with overlapping responsibilities</div></div>
+        <div class="timeline-item"><div class="timeline-year">2000s–2010s</div><div class="timeline-content">Criticism of dual court system: confusion for families, delays, inefficient use of resources. In 2018, family law was described as in 'desperate need of reform' with over 105,000 proceedings issued annually. Multiple inquiries recommended structural reform</div></div>
+        <div class="timeline-item"><div class="timeline-year">1 Sept 2021</div><div class="timeline-content">Family Court and Federal Circuit Court merged into the <strong>Federal Circuit and Family Court of Australia (FCFCOA)</strong> — a single entry point for all family law matters</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>The FCFCOA — Structure &amp; Advantages</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Under the <span class="leg-pill">Federal Circuit and Family Court of Australia Act 2021</span>, two separate Courts exist with complementary and efficient administrative structure:</p>
+      <ul>
+        <li><strong>Division 1</strong> (former Family Court) — specialist family law; superior court of record; 35 judges; hears complex trials and appeals; led by Chief Justice and Deputy Chief Justice</li>
+        <li><strong>Division 2</strong> (former Federal Circuit Court) — intermediate court; 87 judges; deals with family law, migration, fair work, bankruptcy, intellectual property, consumer law, human rights, and administrative law; led by Chief Judge and two Deputy Chief Judges</li>
+      </ul>
+      <h4>Advantages of the Merged Court</h4>
+      <ul>
+        <li>Creates a <strong>single entry point</strong> for all family law matters</li>
+        <li>Simplifies procedures; reduces confusion for families</li>
+        <li>Promotes <strong>quicker and more cost-effective</strong> resolution of disputes</li>
+        <li>Unified administrative structure, case management, and court rules</li>
+        <li>Greater focus on <strong>dispute resolution</strong> before going to trial</li>
+        <li>Aims to resolve up to <strong>90% of cases within 12 months</strong></li>
+      </ul>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">14,271</div><div class="stat-label">Filings 2023–24</div></div>
+        <div class="stat-box"><div class="stat-num">14,743</div><div class="stat-label">Finalisations 2023–24</div></div>
+        <div class="stat-box"><div class="stat-num">25%</div><div class="stat-label">Decrease in pending cases since Sept 2021</div></div>
+        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Appeals finalised within 12 months (2nd consecutive year)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Case Management Pathway &amp; Guiding Principles</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Matters follow a nationally consistent pathway aimed at resolving 90% of cases within 12 months:</p>
+      <ol>
+        <li>First Court Event — within 6–8 weeks of filing</li>
+        <li>Interim Hearing (if required)</li>
+        <li>Dispute Resolution — within 6 months</li>
+        <li>Mention / Compliance &amp; Readiness Hearing</li>
+        <li>Trial Management Hearing (if required)</li>
+        <li>Final Hearing</li>
+      </ol>
+      <h4>Guiding Philosophies</h4>
+      <ul>
+        <li>Being modern, innovative courts leading change</li>
+        <li>Using dispute resolution to reduce costs, delay and emotional stress</li>
+        <li>Providing parties with information to separate smarter — <em>"You Can Separate Smarter"</em></li>
+        <li>Placing an emphasis on response to family violence and risk to children</li>
+        <li>Ensuring expertise and resources to deliver initiatives</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>The Children's Court</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>The Children's Court hears cases relating to the care and protection of children under the <span class="leg-pill">Children and Young Persons (Care and Protection) Act 1998 (NSW)</span>. Cases are usually brought by <strong>Community Services (FACS)</strong>. Court proceedings are informal and each step is explained to the child. The standard of proof required is that it is <strong>'very highly probable'</strong> that the child is in need of care.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">5 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Account for</span> The changes to the family courts structure in the past 30+ years. Provide dates and a timeline.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The two divisions of the FCFCOA and what matters each hears.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The advantages of the 2021 merger of the Family Court and Federal Circuit Court.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> What the FCFCOA statistics reveal about the efficiency of the court in 2023–2024.</div>
+      <div class="question-item"><span class="q-verb">Describe</span> The case management pathway for family law matters.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ NGOs ════════════════════════ -->
+<div class="tab-panel" id="panel-ngos">
+  <div class="page-title">
+    <div class="page-title-icon">🏢</div>
+    <div><h2>Non-Government Organisations</h2><p class="subtitle">The role of NGOs in supporting families and victims of domestic violence</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Role of NGOs in Family Law</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>NGOs in Australia play a vital role in supporting victims of domestic violence and families in crisis — providing crisis accommodation, counselling, legal assistance, and advocacy. They also raise public awareness, influence policy reform, and collaborate with government agencies to improve protection and prevention strategies.</p>
+      <h4>Key NGOs — Domestic Violence</h4>
+      <ul>
+        <li><strong>Relationships Australia</strong> — counselling, mediation, and support services</li>
+        <li><strong>Women's Shelter Network</strong> — safe crisis accommodation for women and children</li>
+        <li><strong>Women's Legal Services</strong> — free legal advice, representation, and advocacy</li>
+        <li><strong>White Ribbon Australia</strong> — advocacy and education to prevent men's violence against women</li>
+        <li><strong>1800RESPECT</strong> — national DV and sexual assault counselling (24/7)</li>
+        <li><strong>Domestic Violence NSW</strong> — grassroots and national advocacy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>NGOs Supporting Parenting &amp; Separation</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><strong>Dads in Distress Support Services</strong> — counselling, helpline, referrals and advocacy for men going through separation</li>
+        <li><strong>Interrelate</strong> — 'fathering programs'; helps men build and maintain positive family relationships; counselling and referrals</li>
+        <li><strong>Lone Fathers Association</strong> — counselling, legal support and advice for fathers; has lobbied against changes that may affect access to children</li>
+        <li><strong>National Council of Women of Australia</strong> — parenting networks and support</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">3 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Describe</span> How NGOs in Australia support victims of domestic violence. Provide specific examples of organisations and their services.</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> The effectiveness of NGOs as a non-legal response to family law issues compared to legal responses.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The role of the main non-legal institutions involved in the changing nature of parental responsibility.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ MEDIA ════════════════════════ -->
+<div class="tab-panel" id="panel-media">
+  <div class="page-title">
+    <div class="page-title-icon">📺</div>
+    <div><h2>The Media</h2><p class="subtitle">The role of media in advocating, raising awareness, and influencing policy on domestic violence</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Role of the Media in Family Law</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>The media plays a critical role in advocating for and raising awareness about domestic violence by shaping public discourse, influencing policy, and amplifying the voices of victims and support organisations.</p>
+      <div class="case-box"><div class="case-title">Hannah Clarke Case (2020)</div><p>The tragic murder of Hannah Clarke and her three children received widespread media attention, sparking public outrage and prompting discussions about coercive control and systemic failings — directly contributing to the introduction of coercive control legislation in NSW (2024).</p></div>
+      <div class="case-box"><div class="case-title">Rosie Batty — Australian of the Year (2015)</div><p>Rosie Batty's media presence after the death of her son Luke helped bring domestic violence into the national spotlight, leading to increased funding for services and the establishment of new policies and inquiries.</p></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Media Campaigns &amp; Restrictions on Reporting</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><strong><em>No Excuse for Abuse</em></strong> — challenges harmful gender norms; promotes respectful relationships</li>
+        <li><strong><em>Stop It at the Start</em></strong> — encourages early intervention; features survivor stories</li>
+        <li><strong><em>The Line</em></strong> — social marketing campaign promoting respectful relationships</li>
+      </ul>
+      <p>The media also gives platforms to NGOs such as 1800RESPECT and White Ribbon Australia to disseminate resources and prevention strategies. Responsible journalism avoids victim-blaming and uses appropriate language.</p>
+      <h4>Legal Restrictions on Reporting</h4>
+      <ul>
+        <li>Media outlets can face <strong>fines</strong> for publication and identification of family members involved in proceedings</li>
+        <li>The Family Court uses <strong>pseudonyms</strong> for all family members to protect privacy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">4 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Discuss</span> How the media's coverage of high-profile domestic violence cases, such as those involving Hannah Clarke and Rosie Batty, influenced public awareness and policy change.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How media campaigns like <em>No Excuse for Abuse</em> and <em>Stop It at the Start</em> contribute to preventing domestic violence and changing public attitudes.</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> The effectiveness of the media as a non-legal response in achieving just outcomes for family members.</div>
+      <div class="question-item"><span class="q-verb">Identify</span> The legal restrictions placed on media reporting of family law matters. Why do these restrictions exist?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ISSUE 1 ════════════════════════ -->
+<div class="tab-panel" id="panel-issue1">
+  <div class="page-title">
+    <div class="page-title-icon">🏳️‍🌈</div>
+    <div><h2>Issue 1: Recognition of Same-Sex Relationships</h2><p class="subtitle">Contemporary issue — legal and non-legal responses to same-sex relationship recognition</p></div>
+  </div>
+  <div class="info-banner">📌 <strong>International Document:</strong> Equality before the law — <strong>ICCPR Article 26</strong> — all persons are equal before the law and are entitled without any discrimination to the equal protection of the law.</div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Background &amp; Key Legislative Timeline</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>The <span class="leg-pill">Marriage Act 1961 (Cth)</span> and state statutes gave heterosexual couples rights and obligations from which same-sex couples were excluded. Although the <span class="leg-pill">Sex Discrimination Act 1984 (Cth)</span> protected heterosexual de facto couples, same-sex couples' legal marital status remained 'single'.</p>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-year">2004</div><div class="timeline-content"><span class="leg-pill">Marriage Amendment Act 2004 (Cth)</span> — reaffirmed marriage as 'the union of a man and a woman'; any same-sex marriage automatically void in Australia</div></div>
+        <div class="timeline-item"><div class="timeline-year">2008</div><div class="timeline-content">84 Commonwealth Acts amended to eliminate differential treatment of same-sex couples following AHRC report <em>Same-Sex: Same Entitlements</em></div></div>
+        <div class="timeline-item"><div class="timeline-year">2008</div><div class="timeline-content"><span class="leg-pill">Family Law Amendment (De Facto Financial Matters) Act 2008 (Cth)</span> — property and maintenance matters for same-sex de facto couples now determined by Family Court</div></div>
+        <div class="timeline-item"><div class="timeline-year">2010</div><div class="timeline-content"><span class="leg-pill">Adoption Amendment (Same Sex Couples) Act 2010 (NSW)</span> — same-sex couples allowed to adopt</div></div>
+        <div class="timeline-item"><div class="timeline-year">2017</div><div class="timeline-content">National postal survey — 61.6% voted in favour of same-sex marriage. On 9 December 2017, <span class="leg-pill">Marriage Amendment (Definition and Religious Freedoms) Act 2017 (Cth)</span> came into effect — marriage redefined as 'the union of two people'</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Key Cases</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <div class="case-box"><div class="case-title">Toonen v Australia (HRC, 1994)</div><p>Nick Toonen challenged Tasmanian laws criminalising consensual sex between adult men. The HRC found the laws arbitrarily interfered with his right to privacy and established that 'sex' in ICCPR articles includes sexual orientation. Australia enacted the <span class="leg-pill">Human Rights (Sexual Conduct) Act 1994 (Cth)</span>. Tasmania subsequently amended its Criminal Code.</p></div>
+      <div class="case-box"><div class="case-title">Young v Australia (HRC, 2003)</div><p>Edward Young was denied war widow pension after his same-sex partner of 38 years died. The HRC found in his favour. Australia amended federal legislation in 2008 citing this case as an influencing factor.</p></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Non-Legal Responses &amp; Responsiveness of the Legal System</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><strong>Australian Human Rights Commission (AHRC)</strong> — 2007 report <em>Same-Sex: Same Entitlements</em> recommended amending 84 federal laws</li>
+        <li><strong>Australian Marriage Equality</strong> — argued marriage should not exclude same-sex couples</li>
+        <li><strong>NSW Gay and Lesbian Rights Lobby</strong> — advocacy, lobbying, education, referrals</li>
+        <li><strong>Anti-Discrimination NSW (ADNSW)</strong> — administers anti-discrimination laws; made submissions to state and federal governments</li>
+      </ul>
+      <p>Public opinion shifted steadily — 65% support in 2013 (Nielsen) to 72% in 2014 (Crosby Textor Group) — ultimately driving the 2017 postal survey and legislation.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">7 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Explain</span> How the Marriage Act 1961 (Cth) was discriminatory against same-sex couples.</div>
+      <div class="question-item"><span class="q-verb">Describe</span> How the Sex Discrimination Act 1984 (Cth) and state anti-discrimination acts did not protect same-sex couples.</div>
+      <div class="question-item"><span class="q-verb">Describe</span> How the 2008 AHRC report <em>Same-Sex: Same Entitlements</em> influenced law reform.</div>
+      <div class="question-item"><span class="q-verb">Identify</span> The legislation that enabled same-sex marriage to gain legal standing in Australia.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The role of the following non-legal responses: The AHRC; Australian Marriage Equality; NSW Gay and Lesbian Rights Lobby.</div>
+      <div class="question-item"><span class="q-verb">Summarise</span> The purpose of the following legislation: Property Relationships Act 1984 (NSW); Family Law Amendment (De Facto Financial Matters) Act 2008 (Cth); Adoption Amendment (Same Sex Couples) Act 2010 (NSW).</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> The responsiveness of the legal system to the issue of recognition of same-sex relationships.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ISSUE 2 ════════════════════════ -->
+<div class="tab-panel" id="panel-issue2">
+  <div class="page-title">
+    <div class="page-title-icon">👨‍👩‍👧</div>
+    <div><h2>Issue 2: The Changing Nature of Parental Responsibility</h2><p class="subtitle">Contemporary issue — from custody to shared parental responsibility</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>About the Issue</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>The concept of parental responsibility has shifted significantly. Courts are now <strong>less concerned with parental rights</strong> and more concerned with <strong>parental responsibility</strong> — ensuring parents fulfil their legal obligations to their children.</p>
+      <div class="key-term"><strong>Terminology Changes:</strong> 'Living with' replaced 'residency' (which had replaced 'custody'). 'Spending time with' replaced 'contact'. 'Have communication with' replaced references to contact. This was designed to remove the notion of a parent owning and controlling their children.</div>
+      <p>Parents have joint responsibility for the child (see <span class="leg-pill">Family Law Act 1975 (Cth)</span> ss 61B, 61C). Major reforms in 2006 under the <span class="leg-pill">Family Law Amendment (Shared Parental Responsibility) Act 2006 (Cth)</span>.</p>
+      <p>In more than <strong>60% of parenting plans and orders</strong>, children spend more than half of their time with their mother. The main reason for a child spending no time or less than 30% with a male parent was concern about abuse or family violence.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Legal Responses — Legislation &amp; Cases</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>The <span class="leg-pill">Family Law Amendment (Shared Parental Responsibility) Act 2006 (Cth)</span> introduced two types of considerations for the 'best interests' of the child (s 60CC):</p>
+      <h4>Primary Considerations</h4>
+      <ul>
+        <li>Benefit of the child having a positive and meaningful relationship with <strong>both</strong> parents</li>
+        <li>Need to protect the child from abuse and family violence</li>
+      </ul>
+      <h4>Additional Considerations</h4>
+      <ul>
+        <li>The child's wishes; nature of the relationship with each parent; financial ability of parent to care for child; ability to provide for the child's intellectual and emotional needs</li>
+      </ul>
+      <p>The <span class="leg-pill">Family Law Legislation Amendment (Family Violence and Other Measures) Act 2011 (Cth)</span> — if there are reasonable grounds to believe parents have neglected or abused their child, this <strong>overrides</strong> the presumption of equally shared parental responsibility. Priority: protect children from harm.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Non-Legal Responses &amp; Responsiveness</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><strong>Relationships Australia</strong> — counselling and mediation for separating parents</li>
+        <li><strong>Dads in Distress</strong> — counselling, helpline, referrals for fathers</li>
+        <li><strong>Interrelate</strong> — fathering programs and counselling</li>
+        <li><strong>Lone Fathers Association</strong> — counselling, legal support for fathers; vowed to fight changes to shared-care provisions</li>
+      </ul>
+      <p>An evaluation by the <strong>Australian Institute of Family Studies</strong> found 70% of lawyers believed reforms had favoured fathers over mothers, and 62% believed they had favoured parents' rights over children's needs.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">7 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Explain</span> The considerations introduced under the Family Law Amendment (Shared Parental Responsibility) Act 2006 (Cth).</div>
+      <div class="question-item"><span class="q-verb">Outline</span> How the Family Law Act 1975 (Cth) and the Family Law Amendment (Shared Parental Responsibility) Act 2006 (Cth) view parental responsibility.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> What 'substantial and significant time' means in the context of this legislation when balanced against parent expectations.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> How the law has changed in relation to family violence and parenting arrangements. Integrate reference to legislation.</div>
+      <div class="question-item"><span class="q-verb">Discuss</span> Why the Lone Fathers Association has vowed to fight any changes that may affect their access to children.</div>
+      <div class="question-item"><span class="q-verb">Assess</span> Whether further legislative reforms would be useful to address the problems raised by parents misunderstanding the idea of shared parental responsibility.</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> The responsiveness of the legal system to the changing nature of parental responsibility.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ISSUE 3 ════════════════════════ -->
+<div class="tab-panel" id="panel-issue3">
+  <div class="page-title">
+    <div class="page-title-icon">🔬</div>
+    <div><h2>Issue 3: Surrogacy &amp; Birth Technologies</h2><p class="subtitle">Contemporary issue — legal and ethical challenges of surrogacy and assisted reproduction</p></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>Birth Technologies</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>Under common law, the mother is the woman who gave birth; the father is the man who acknowledges responsibility or is proved to be the father. Birth technologies have challenged these presumptions:</p>
+      <ul>
+        <li><strong>Artificial insemination</strong> — donated sperm artificially introduced into the uterus</li>
+        <li><strong>IVF</strong> — fertilisation outside the uterus using sperm/ovum of a parent or donor; embryo implanted in a uterus</li>
+        <li><strong>Genetic manipulation/gene shearing</strong> — altering a foetus in utero</li>
+      </ul>
+      <p>The <span class="leg-pill">Status of Children Act 1996 (NSW)</span> created the notion that 'presumption of paternity' is automatic and irrefutable if the couple are married or in a de facto relationship. A sperm donor is automatically presumed <strong>not</strong> to be the father.</p>
+      <div class="case-box"><div class="case-title">B v J (1996) 21 Fam LR 186</div><p>Father refused to pay maintenance claiming the child was not his (donor's name on birth certificate). Court rejected this — under the 'presumption of paternity' he was the child's father as he was in a relationship with the mother.</p></div>
+      <div class="case-box"><div class="case-title">Masson v Parsons &amp; Anor [2019] HCA</div><p>Sperm donor who had been actively involved in the child's life successfully argued he was the father when the mother sought to move to New Zealand. The High Court unanimously found Masson was a parent — not merely a sperm donor.</p></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Surrogacy — Types &amp; Legal Framework</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><strong>Altruistic surrogacy</strong> — surrogate receives no financial payment (reasonable expenses only). Legal in NSW.</li>
+        <li><strong>Commercial surrogacy</strong> — surrogate receives payment. <strong>Illegal</strong> in NSW even when carried out overseas. Fine of up to $275,000 and/or up to 2 years' imprisonment.</li>
+      </ul>
+      <p>Under the <span class="leg-pill">Surrogacy Act 2010 (NSW)</span>, commissioning parents can apply to the NSW Supreme Court for a <strong>parentage order</strong> between 30 days and 6 months after birth. Requirements include: best interests of the child; altruistic surrogacy only; counselling and legal advice obtained; birth mother at least 25; written consent of birth parents; medical or social need for the arrangement.</p>
+      <div class="case-box"><div class="case-title">Re Evelyn [1998] FLC 92–807</div><p>Australia's first custody battle involving surrogacy. The surrogate changed her mind and took Baby Evelyn back. Court found it was in Evelyn's best interests to live with the surrogate — highlighting the lack of clear legal framework at the time.</p></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Non-Legal Responses &amp; Responsiveness</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>Various organisations opposed surrogacy on moral/religious grounds. The <strong>Australian Christian Lobby</strong> claimed surrogacy would allow same-sex couples to 'order' a baby they are not genetically connected to. <strong>Surrogacy Australia</strong> (not-for-profit) educates and supports individuals and promotes ethical surrogacy options.</p>
+      <p>There remain glaring inconsistencies in surrogacy laws between states and territories. There are no surrogacy laws in the Northern Territory. The lack of an international legal framework governing surrogacy is a growing concern given the rise in international surrogacy arrangements.</p>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">9 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Outline</span> How 'presumption of paternity' is automatic under the Status of Children Act 1996 (NSW) and under what conditions.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The significance of the case B v J (1996) 21 Fam LR 186.</div>
+      <div class="question-item"><span class="q-verb">Distinguish</span> Between commercial surrogacy and altruistic surrogacy.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The legal impact of the Surrogacy Act 2010 (NSW).</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The significance of the Re Michael case in relation to surrogacy.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The impact of the Surrogacy Act 2010 (NSW) on parenting orders, conditions for parentage orders, and the legal framework for altruistic surrogacy.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> Why couples are pursuing international surrogacy and what challenges this creates.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The main non-legal responses to the issue of surrogacy and birth technologies.</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> The effectiveness of the legal system in responding to the issue of surrogacy and birth technologies.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ISSUE 4 ════════════════════════ -->
+<div class="tab-panel" id="panel-issue4">
+  <div class="page-title">
+    <div class="page-title-icon">🛡</div>
+    <div><h2>Issue 4: Care &amp; Protection of Children</h2><p class="subtitle">Contemporary issue — protecting children from harm through legal and non-legal responses</p></div>
+  </div>
+  <div class="info-banner">📌 <strong>International Document:</strong> The <strong>United Nations Convention on the Rights of the Child (CROC) 1989</strong> — the prevailing international instrument providing clear guidelines to parenting.</div>
+
+  <div class="section-card">
+    <div class="section-card-header open" onclick="toggleSection(this)"><h3>About the Issue</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body open">
+      <p>Legislation focuses on the safety and wellbeing of children — providing a secure environment free from emotional abuse, neglect, physical abuse, and sexual abuse. Emotional abuse (including exposure to family violence) was the most common type of substantiated child maltreatment in Australia in 2017–2018.</p>
+      <p>In accordance with 'permanent placement principles' (s 10A, <span class="leg-pill">Children and Young Persons (Care and Protection) Act 1998 (NSW)</span>), when parents are unable to fulfil their legal obligations, child protection authorities investigate adoption or placing the child in temporary foster care.</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">39%</div><div class="stat-label">Increase in abuse notifications 2012–13 to 2016–17 (AIHW)</div></div>
+        <div class="stat-box"><div class="stat-num">159,000</div><div class="stat-label">Children nationally received child protection services in 2017–18</div></div>
+        <div class="stat-box"><div class="stat-num">7×</div><div class="stat-label">Aboriginal &amp; Torres Strait Islander children more likely to have received child protection services</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Legal Responses — Key Legislation</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><span class="leg-pill">Children and Young Persons (Care and Protection) Act 1998 (NSW)</span> — principal Act; safeguards health and wellbeing; mandatory reporting — teachers, doctors, nurses, and other professionals must report if they believe there is a risk of harm</li>
+        <li><span class="leg-pill">Family Law Amendment (Shared Parental Responsibility) Act 2006 (Cth)</span> — requires courts to consider child's best interests; presumption of equal shared parental responsibility does not apply if there is a risk of child abuse or family violence</li>
+        <li><span class="leg-pill">Child Protection (Working with Children) Act 2012 (NSW)</span> — Working with Children Check; teachers, support workers, parent volunteers must have a valid 5-year certificate</li>
+        <li><span class="leg-pill">Child Protection Legislation Amendment Act 2014 (NSW)</span> (repealed) — improved early intervention; introduced parental capacity orders; allowed adopted children to maintain connection with biological parents</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Non-Legal Responses</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <ul>
+        <li><strong>Child Abuse Prevention Service (CAPS)</strong> — educates community and provides counselling and support</li>
+        <li><strong>Child Protection and Family Crisis Service</strong> — 24-hour telephone counselling</li>
+        <li><strong>The Benevolent Society</strong> — programs supporting families to overcome stresses; counselling, home visits, play groups</li>
+        <li><strong>Families NSW</strong> — state government initiative; helps parents become better parents</li>
+        <li><strong>Kids Helpline</strong> — confidential help and counselling for young people aged 5–25 (24/7)</li>
+        <li><strong>Create Foundation</strong> — gives a voice to children in out-of-home care</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-card-header" onclick="toggleSection(this)"><h3>Responsiveness of the Legal System</h3><span class="chevron">▾</span></div>
+    <div class="section-card-body">
+      <p>A review of the NSW child protection system began in 2006, establishing a Children's Commissioner. The report <em>Keep Them Safe: A Shared Approach to Child Wellbeing</em> (2008) aimed to reduce the growing number of families requiring statutory child protection. In 2009, the <strong>National Framework for Protecting Australia's Children 2009–2020</strong> came into effect — a collaboration between federal, state and territory governments and relevant NGOs. In 2017, a five-year Royal Commission concluded its investigation into institutional child-sexual abuse, making <strong>409 recommendations</strong>.</p>
+      <div class="case-box"><div class="case-title">Paul Hogan v Trustees of the Catholic Church (2001) — Supreme Court NSW (unreported)</div><p>Mr Hogan was given a strapping as a schoolboy in 1984. He later sued, claiming the punishment was excessive. The jury awarded him more than $2.5 million in damages (later reconsidered on appeal). This case demonstrates that physical punishment can constitute child abuse and that non-legal institutions such as churches bear legal responsibility for their actions.</p></div>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header" onclick="toggleQuestions(this)"><h4>📝 Practice Questions</h4><span class="q-badge">9 Qs</span><span class="chevron">▾</span></div>
+    <div class="questions-body">
+      <div class="question-item"><span class="q-verb">Explain</span> The concept of permanent placement principles.</div>
+      <div class="question-item"><span class="q-verb">Explain</span> The amendments to the Working with Children legislation.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The intention of the 2006 amendments to the Family Law Act 1975 (Cth) in relation to family violence.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> NSW state government responses to protecting at-risk children.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The findings of the submission to the Wood Inquiry on mandatory reporting.</div>
+      <div class="question-item"><span class="q-verb">Using statistics,</span> justify the need for legal intervention in relation to this issue.</div>
+      <div class="question-item"><span class="q-verb">Outline</span> The findings of 'Keep Them Safe: A Shared Approach to Child Wellbeing'.</div>
+      <div class="question-item"><span class="q-verb">Examine</span> The case Hogan v Trustees of the Catholic Church (2001): outline the basis of Mr Hogan's claim; describe the issues the court had to decide; what was the ruling and do you think it was fair?</div>
+      <div class="question-item"><span class="q-verb">Evaluate</span> The effectiveness of the legal system in responding to the issue of care and protection of children. Use statistics to support your answer.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('themes-btn').classList.remove('active');
+    document.getElementById('panel-' + id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      if (b.getAttribute('onclick') === "showTab('" + id + "')") b.classList.add('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showThemes() {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-themes').classList.add('active');
+    document.getElementById('themes-btn').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleSection(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    header.classList.toggle('open', !isOpen);
+  }
+
+  function toggleQuestions(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    if (chevron) chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+  }
+</script>
+</body>
+</html>
